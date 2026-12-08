@@ -58,10 +58,10 @@ public abstract class Personaje implements ArbolHabilidades {
 	
 	
 	public void recibirDaño(int danio) {
+		vida -= danio;
 		if (vida < 0) {
 			vida = 0;
 		}
-		vida -= danio;
 	}
 	
 	public void usarCuracion() {
@@ -76,7 +76,10 @@ public abstract class Personaje implements ArbolHabilidades {
 
 		curacion.setCantidad(curacion.getCantidad() - 1);
 
-		System.out.println(nombre + " usa una curación y recupera " + cantidadCurada + " puntos de vida.");
+		String mensaje = nombre + " usa una curación y recupera " + cantidadCurada + " puntos de vida.";
+	    System.out.println(mensaje);
+	    Logs.getInstance().agregarLog(mensaje);
+
 	}
 
 	public int atacar(Personaje enemigo) {
@@ -94,7 +97,20 @@ public abstract class Personaje implements ArbolHabilidades {
 
     enemigo.recibirDaño(danoFinal);
     
-        System.out.println(this.getNombre() + " ataca a " + enemigo.getNombre() + " causando " + danoFinal + " puntos de daño."); 
+    // Si el enemigo muere, sumamos kill
+    if (enemigo.getVida() <= 0) {
+        this.kills++;
+        // opcional: log de kill
+        Logs.getInstance().agregarLog(
+            this.getNombre() + " ha eliminado a " + enemigo.getNombre()
+        );
+        Logs.getInstance().agregarHistorial(
+            this.getNombre() + " ha matado a " + enemigo.getNombre()
+        );
+    }
+
+    System.out.println(this.getNombre() + " ataca a " + enemigo.getNombre() 
+        + " causando " + danoFinal + " puntos de daño."); 
     
     
     return danoFinal;
@@ -193,4 +209,3 @@ public abstract class Personaje implements ArbolHabilidades {
     public abstract Integer getcooldownUlti();
 	
 }
-

@@ -17,7 +17,7 @@ import java.util.List;
  */
 public class Logs {
 
-    private static final int MAX_LOGS = 2450; // Límite de registros en cada lista
+    private static final int MAX_LOGS = 100000; // Límite de registros en cada lista
 
     // Log global
     private List<String> registros;
@@ -80,7 +80,12 @@ public class Logs {
     // 2.5 · Metodo para borra rodos los logs, los elementos de la lista dejandola vacia con size a 0.
     public void limpiarLogs() {
         registros.clear();
+        for (List<String> lista : logsPorUbicacion) {
+            lista.clear();
+        }
+        killLogs.clear();
     }
+
 
     // 2.6 · Metodo para obtener la cantidad de logs con size
     public int obtenerCantidadDeLogs() {

@@ -7,7 +7,7 @@ import java.util.Random;
 public class GestorUbicaciones {
 
     // 0 · Array de booleanos que indica si una ubicación ha sido eliminada (true) o sigue activa (false)
-    public boolean[] ubicacionEliminada;
+    private boolean[] ubicacionEliminada;
 
     
     // 1 · Contructor de la clase que inicializa el array de bolleanos de las ubicaciones.

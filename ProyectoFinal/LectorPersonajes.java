@@ -16,7 +16,7 @@ public class LectorPersonajes {
 		List<Personaje> todosLosPersonajes = new ArrayList<Personaje>();//Servirá para leerme todos los personajes del fichero 
 		List<Personaje> personajesSeleccionados = new ArrayList<Personaje>(); 
 		BufferedReader br = null;
-		File rutaFichero = new File("ProyectoFinal\\personajes.txt");
+		File rutaFichero = new File("ProyectoFinal/personajes.txt");
 		Integer maxPersonajes = numPersonajesPorDificultad(dificultad);
 		
 		
