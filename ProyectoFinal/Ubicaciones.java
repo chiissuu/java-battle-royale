@@ -1,0 +1,13 @@
+package ProyectoFinal;
+
+public enum Ubicaciones {
+	BASE_ATACANTE,
+	CALLE_PRINCIPAL,
+	ESTATUA,
+	HOTEL,
+	FLANCO_DERECHO,
+	FABRICA,
+	FUNDACION,
+	PUNTO_DE_CONTROL_A,
+	PUNTO_DE_CONTROL_B,
+}

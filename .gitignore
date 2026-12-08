@@ -1,0 +1,20 @@
+# Compilados de Java
+*.class
+out/
+bin/
+
+# Logs que genera el juego al terminar una partida
+log_partida_*.txt
+
+# IDE
+.settings/
+.project
+.classpath
+.idea/
+*.iml
+.vscode/
+
+# Sistema
+.DS_Store
+Thumbs.db
+desktop.ini
